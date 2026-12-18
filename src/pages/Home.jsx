@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Footer from '../components/common/Footer'
 import Header from '../components/common/Header'
+import StudentCard from '../components/StudentCard';
 
 function Home() {
     const [show, setShow] = useState(false)
@@ -39,7 +40,7 @@ function Home() {
 
     return (
         <>
-            <Header />
+            <Header menu="This is menu section"/>
 
             {/* show single student info from object */}
             <div className='p-4 border w-fit mx-auto my-5'>
@@ -49,7 +50,7 @@ function Home() {
                 <h1>Section: </h1>
             </div>
             <div className="my-5 flex justify-center">
-                <button onClick={()=>setShow(true)} className='px-2 py-1 border bg-amber-600 text-white rounded-md cursor-pointer'>Show All Students</button>
+                <button onClick={()=>setShow(!show)} className='px-2 py-1 border bg-amber-600 text-white rounded-md cursor-pointer'>{show ? "Hide Student List": "Show All Students"}</button>
             </div>
             <hr />
             {/* show multiple student info from array of object */}
@@ -58,12 +59,7 @@ function Home() {
                     <div className='grid grid-cols-3 gap-5 px-10 my-5'>
                         {
                             students.map((student, index) => (
-                                <div key={index} className='p-4 border w-fit mx-auto'>
-                                    <h1>The student name is: {student.name}</h1>
-                                    <h1>ID: {student.id}</h1>
-                                    <h1>Department: {student.department}</h1>
-                                    <h1>Section: {student.section}</h1>
-                                </div>
+                                <StudentCard key={index} student={student} index={index}/>
                             ))
                         }
 
